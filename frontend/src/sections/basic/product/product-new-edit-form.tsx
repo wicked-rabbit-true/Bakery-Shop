@@ -10,9 +10,6 @@ import Stack from '@mui/material/Stack';
 import Grid from '@mui/material/Unstable_Grid2';
 import LoadingButton from '@mui/lab/LoadingButton';
 
-import { paths } from 'src/routes/paths';
-import { useRouter } from 'src/routes/hooks';
-
 import { createProduct } from 'src/api/product';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
@@ -24,7 +21,6 @@ type Props = {
 };
 export default function ProductNewEditForm({ afterSavebranch }: Props) {
   const [errorMsg, setErrorMsg] = useState('');
-  const router = useRouter();
 
   const NewProductSchema = Yup.object().shape({
     name: Yup.string().required('Name is required'),
@@ -68,7 +64,6 @@ export default function ProductNewEditForm({ afterSavebranch }: Props) {
       } else {
         setErrorMsg(saveResults?.message);
       }
-      router.push(paths.product.list);
     } catch (error) {
       setErrorMsg(error?.message);
       console.error(error);

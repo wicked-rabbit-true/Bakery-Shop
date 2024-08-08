@@ -1,13 +1,17 @@
-import { sendResponse } from '../utils/response.utils';
 import { Request, Response } from 'express';
 import { ClientSession } from 'mongoose';
+
+import { sendResponse } from '../utils/response.utils';
 import { RequestError } from '../utils/globalErrorHandler';
+
 import {
   handleMngProductCreation,
   handleGetMngProductsByUser,
   handleDeleteMngProduct,
 } from '../services/mng.product.services';
+
 import { DecodedToken } from '../types/req.type';
+
 import { ProductsModel } from '../models/product.model';
 
 export const mngcreateProduct = async (
