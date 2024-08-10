@@ -8,7 +8,7 @@ export default function SupplyListPage() {
   return (
     <>
       <Helmet>
-        <title> Report: Product</title>
+        <title> Report: Supply</title>
       </Helmet>
 
       <ReportSupplyView />

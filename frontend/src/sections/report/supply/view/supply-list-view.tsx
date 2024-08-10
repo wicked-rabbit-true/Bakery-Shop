@@ -139,7 +139,7 @@ export default function ReportSupplyView() {
   return (
     <Container maxWidth={settings.themeStretch ? false : 'lg'}>
       <CustomBreadcrumbs
-        heading="Inventory - Product"
+        heading="Report - Supply"
         links={[
           {
             name: 'Dashboard',
@@ -149,7 +149,7 @@ export default function ReportSupplyView() {
             name: 'Inventory',
           },
           {
-            name: 'Product',
+            name: 'Supply',
           },
         ]}
         action={
