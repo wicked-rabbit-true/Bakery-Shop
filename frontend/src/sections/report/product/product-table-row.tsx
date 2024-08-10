@@ -17,7 +17,7 @@ type Props = {
 };
 
 export default function ProductTableRow({ row, selected, onSelectRow }: Props) {
-  const { productDetails, branchDetails, quantity, bio, createdAt } = row;
+  const { productDetails, branchDetails, quantity, status, bio, createdAt } = row;
 
   return (
     <TableRow hover selected={selected}>
@@ -49,10 +49,6 @@ export default function ProductTableRow({ row, selected, onSelectRow }: Props) {
 
       <TableCell>{quantity}</TableCell>
 
-      <TableCell>$ {productDetails?.price}</TableCell>
-
-      {productDetails?.price && <TableCell>$ {productDetails.price * quantity}</TableCell>}
-
       <TableCell>
         <ListItemText
           primary={fDate(createdAt)}
@@ -65,6 +61,8 @@ export default function ProductTableRow({ row, selected, onSelectRow }: Props) {
           }}
         />
       </TableCell>
+
+      <TableCell>{status ? 'Confirmed' : 'Pending'}</TableCell>
 
       <TableCell align="center">{bio}</TableCell>
     </TableRow>

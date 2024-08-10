@@ -42,10 +42,9 @@ import ProductTableRow from '../product-table-row';
 const TABLE_HEAD = [
   { id: 'productId', label: 'Product' },
   { id: 'branchId', label: 'Branch' },
-  { id: 'amount', label: 'Amount' },
-  { id: 'price', label: 'Price' },
-  { id: 'total', label: 'Total' },
+  { id: 'quantity', label: 'Quantity' },
   { id: 'createDate', label: 'Date' },
+  { id: 'status', label: 'Status' },
   { id: 'bio', label: 'Bio', align: 'center' },
 ];
 // ----------------------------------------------------------------------
@@ -89,6 +88,7 @@ export default function ProductListView() {
 
   useEffect(() => {
     if (products) {
+      console.log(products);
       setTableData(products);
     }
   }, [products]);
@@ -106,28 +106,16 @@ export default function ProductListView() {
 
   const getTotalAmountPrice = () =>
     sumBy(tableData, (product) => {
-      if (product.productDetails && product.productDetails.price !== undefined) {
-        return product.quantity * product.productDetails.price;
-      }
-      return 0;
-    });
-
-  const storeAmountProducts = () =>
-    sumBy(tableData, (product) => {
-      if (product.quantity > 0) {
+      if (product.quantity && product.quantity !== undefined) {
         return product.quantity;
       }
       return 0;
     });
 
-  const storeTotalAmountPrice = () =>
+  const confirmedAmountProducts = () =>
     sumBy(tableData, (product) => {
-      if (
-        product.productDetails &&
-        product.productDetails.price !== undefined &&
-        product.quantity > 0
-      ) {
-        return product.quantity * product.productDetails.price;
+      if (product.quantity > 0 && product.status) {
+        return product.quantity;
       }
       return 0;
     });
@@ -140,14 +128,10 @@ export default function ProductListView() {
       return 0;
     });
 
-  const deliveryTotalAmountPrice = () =>
+  const pendingTotalAmountPrice = () =>
     sumBy(tableData, (product) => {
-      if (
-        product.productDetails &&
-        product.productDetails.price !== undefined &&
-        product.quantity < 0
-      ) {
-        return product.quantity * product.productDetails.price;
+      if (product.quantity && !product.status) {
+        return product.quantity;
       }
       return 0;
     });
@@ -216,19 +200,19 @@ export default function ProductListView() {
             />
 
             <ProductAnalytic
-              title="Store"
-              total={storeAmountProducts()}
+              title="Confirmed"
+              total={getTotalQuantity()}
               percent={100}
-              price={storeTotalAmountPrice()}
+              price={confirmedAmountProducts()}
               icon="solar:file-check-bold-duotone"
               color={theme.palette.success.main}
             />
 
             <ProductAnalytic
-              title="Delivery"
+              title="Pending"
               total={deliveryAmountProducts()}
               percent={100}
-              price={deliveryTotalAmountPrice()}
+              price={pendingTotalAmountPrice()}
               icon="solar:sort-by-time-bold-duotone"
               color={theme.palette.warning.main}
             />
