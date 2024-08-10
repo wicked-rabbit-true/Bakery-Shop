@@ -29,14 +29,12 @@ export default function MngProductNewEditForm({ afterSavebranch }: Props) {
   const NewProductSchema = Yup.object().shape({
     productId: Yup.string().required('Name is required'),
     quantity: Yup.number().required('Location is required'),
-    price: Yup.number().required('Location is required'),
   });
 
   const defaultValues = useMemo(
     () => ({
       productId: '',
       quantity: 0,
-      price: 0,
       bio: '',
     }),
     []
@@ -50,7 +48,6 @@ export default function MngProductNewEditForm({ afterSavebranch }: Props) {
   const {
     reset,
     watch,
-    setValue,
     handleSubmit,
     formState: { isSubmitting },
   } = methods;
@@ -62,8 +59,6 @@ export default function MngProductNewEditForm({ afterSavebranch }: Props) {
       const saveData = { ...values };
       const saveResults: any = await createSale(saveData);
       if (saveResults.data?.success) {
-        setValue('productId', '');
-        setValue('quantity', 0);
         reset();
         afterSavebranch(saveResults.data.result);
       } else {
@@ -85,7 +80,7 @@ export default function MngProductNewEditForm({ afterSavebranch }: Props) {
             display="grid"
             gridTemplateColumns={{
               xs: 'repeat(1, 1fr)',
-              sm: 'repeat(5, 1fr)',
+              sm: 'repeat(4, 1fr)',
             }}
           >
             {products && (
@@ -106,9 +101,7 @@ export default function MngProductNewEditForm({ afterSavebranch }: Props) {
 
             <RHFTextField name="quantity" label="Quantity" />
 
-            <RHFTextField name="price" label="Price" />
-
-            <RHFTextField name="bio" label="Bio" />
+            <RHFTextField name="bio" label="Details" />
 
             <LoadingButton
               type="submit"
