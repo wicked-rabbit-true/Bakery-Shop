@@ -20,8 +20,7 @@ import { isSuperAdminFn } from 'src/utils/role-check';
 
 import { useAuthContext } from 'src/auth/hooks';
 import { useGetBranchLists } from 'src/api/branch';
-import { useGetInventoryOfBranchByUser } from 'src/api/inventory';
-import { useGetMngProductLists, useGetProductListsByUser } from 'src/api/product';
+import { useGetProductListsByUser, useGetMngProductListsByUser } from 'src/api/product';
 
 import Scrollbar from 'src/components/scrollbar';
 import { useSettingsContext } from 'src/components/settings';
@@ -44,12 +43,12 @@ import ProductTableRow from '../product-table-row';
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
-  { id: 'productId', label: 'Product' },
-  { id: 'branchId', label: 'Branch' },
-  { id: 'quantity', label: 'Quantity' },
-  { id: 'price', label: 'Price' },
-  { id: 'status', label: 'Status' },
-  { id: 'bio', label: 'Bio', align: 'center' },
+  { id: 'productId', label: 'Producto' },
+  { id: 'branchId', label: 'Sucursal' },
+  { id: 'quantity', label: 'Cantidad' },
+  { id: 'price', label: 'Precio' },
+  { id: 'status', label: 'Estado' },
+  { id: 'bio', label: 'Biografía', align: 'center' },
 ];
 // ----------------------------------------------------------------------
 
@@ -64,15 +63,16 @@ export default function ProductListView() {
 
   const { branches } = useGetBranchLists();
 
-  const { inventory } = useGetInventoryOfBranchByUser();
+  /*  const { inventory } = useGetInventoryOfBranchByUser(); */
 
   const { products: basicProducts } = useGetProductListsByUser();
 
-  const { products } = useGetMngProductLists();
+  const { products } = useGetMngProductListsByUser();
 
   const table = useTable({ defaultOrderBy: 'createDate' });
 
   const [tableData, setTableData] = useState<IMProduct[]>([]);
+  const [temptableData, setTempTableData] = useState<IMProduct[]>([]);
 
   const denseHeight = table.dense ? 56 : 56 + 20;
 
@@ -102,34 +102,39 @@ export default function ProductListView() {
 
   useEffect(() => {
     if (products) {
-      setTableData(products);
+      const updatedTableData = products.filter(
+        (product) => product.customOrderFlag === false && product.quantity < 0
+      );
+      setTempTableData(updatedTableData);
     }
   }, [products]);
 
   useEffect(() => {
     if (values.branchId && values.productId) {
-      const updatedTableData = products.filter(
+      const updatedTableData = temptableData.filter(
         (product) => product.branchId === values.branchId && product.productId === values.productId
       );
       setTableData(updatedTableData);
     } else {
       if (values.branchId) {
-        const updatedTableData = products.filter((product) => product.branchId === values.branchId);
+        const updatedTableData = temptableData.filter(
+          (product) => product.branchId === values.branchId
+        );
         setTableData(updatedTableData);
       }
       if (values.productId) {
-        const updatedTableData = products.filter(
+        const updatedTableData = temptableData.filter(
           (product) => product.productId === values.productId
         );
         setTableData(updatedTableData);
       }
     }
     if (!values.branchId && !values.productId) {
-      setTableData(products);
+      setTableData(temptableData);
     }
-  }, [values, products]);
+  }, [values, temptableData]);
 
-  const getTotalAmountPrice = () =>
+  /* const getTotalAmountPrice = () =>
     sumBy(tableData, (product) => {
       if (
         product.price &&
@@ -148,7 +153,7 @@ export default function ProductListView() {
         return product.quantity * product.productDetails.price;
       }
       return 0;
-    });
+    }); */
 
   const deliveryAmountProducts = () =>
     sumBy(tableData, (product) => {
@@ -217,17 +222,17 @@ export default function ProductListView() {
   return (
     <Container maxWidth={settings.themeStretch ? false : 'lg'}>
       <CustomBreadcrumbs
-        heading="Report - Product"
+        heading="ÓRDENES DE PRODUCTO"
         links={[
           {
-            name: 'Dashboard',
+            name: 'Panel',
             href: paths.dashboard.root,
           },
           {
-            name: 'Inventory',
+            name: 'REPORTES ',
           },
           {
-            name: 'Product',
+            name: 'PRODUCTO',
           },
         ]}
         action={
@@ -243,14 +248,14 @@ export default function ProductListView() {
               {isSuperAdmin && (
                 <RHFSelect
                   name="branchId"
-                  label="Branch"
+                  label="Sucursal"
                   fullWidth
                   InputLabelProps={{ shrink: true }}
                   PaperPropsSx={{ textTransform: 'capitalize' }}
                   sx={{ minWidth: 140 }}
                 >
                   <MenuItem key="" value="">
-                    All
+                    Toda
                   </MenuItem>
                   {branches &&
                     branches.map((branch) => (
@@ -263,14 +268,14 @@ export default function ProductListView() {
 
               <RHFSelect
                 name="productId"
-                label="Product"
+                label="Producto"
                 fullWidth
                 InputLabelProps={{ shrink: true }}
                 PaperPropsSx={{ textTransform: 'capitalize' }}
                 sx={{ minWidth: 140 }}
               >
                 <MenuItem key="" value="">
-                  All
+                  Toda
                 </MenuItem>
                 {basicProducts &&
                   basicProducts.map((product) => (
@@ -298,17 +303,17 @@ export default function ProductListView() {
             divider={<Divider orientation="vertical" flexItem sx={{ borderStyle: 'dashed' }} />}
             sx={{ py: 2 }}
           >
-            <ProductAnalytic
+            {/* <ProductAnalytic
               title="Total"
               total={inventory}
               percent={100}
               price={getTotalAmountPrice()}
               icon="solar:bill-list-bold-duotone"
               color={theme.palette.info.main}
-            />
+            /> */}
 
             <ProductAnalytic
-              title="Delivered"
+              title="Entregada"
               total={deliveryAmountProducts()}
               percent={100}
               price={deliveryPriceProducts()}
@@ -317,7 +322,7 @@ export default function ProductListView() {
             />
 
             <ProductAnalytic
-              title="Pending"
+              title="Pendiente"
               total={pendingTotalAmountProduct()}
               percent={100}
               price={pendingPriceProducts()}
@@ -325,7 +330,7 @@ export default function ProductListView() {
               color={theme.palette.warning.main}
             />
             <ProductAnalytic
-              title="Cancelled"
+              title="Cancelada"
               total={cancellTotalAmountProduct()}
               percent={100}
               price={cancellPriceProducts()}

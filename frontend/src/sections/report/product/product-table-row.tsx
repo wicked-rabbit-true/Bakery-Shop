@@ -19,17 +19,17 @@ type Props = {
 
 const getStatusText = (status?: number, quantity?: number) => {
   if (status === 0) {
-    return 'Pending';
+    return 'Pendiente';
   }
   if (status === 1) {
     if (quantity && quantity > 0) {
-      return 'Stored';
+      return 'Almacenada';
     }
     if (quantity && quantity < 0) {
-      return 'Delivered';
+      return 'Entregada';
     }
   }
-  return 'Cancelled';
+  return 'Cancelada';
 };
 
 export default function ProductTableRow({ row, selected, onSelectRow }: Props) {
