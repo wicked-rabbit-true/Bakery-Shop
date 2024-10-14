@@ -21,6 +21,7 @@ import { useAuthContext } from 'src/auth/hooks';
 import { useGetBranchLists } from 'src/api/branch';
 
 import Iconify from 'src/components/iconify';
+import Label from 'src/components/label/label';
 import { useSnackbar } from 'src/components/snackbar';
 import FormProvider, { RHFSelect, RHFTextField } from 'src/components/hook-form';
 
@@ -38,16 +39,30 @@ export default function UserNewEditForm() {
   const password = useBoolean();
 
   const NewProductSchema = Yup.object().shape({
-    firstName: Yup.string().required('Name is required'),
-    lastName: Yup.string().required('Location is required'),
-    email: Yup.string().required('Images is required'),
-    password: Yup.string().required('Content is required'),
-    startTime: Yup.string(),
-    endTime: Yup.string(),
+    firstName: Yup.string().required('Este campo es obligatorio'),
+    lastName: Yup.string().required('Este campo es obligatorio'),
+    email: Yup.string().required('Este campo es obligatorio'),
+    password: Yup.string().required('Este campo es obligatorio'),
+    /* startTime: Yup.string(),
+    endTime: Yup.string(), */
     payment: Yup.string(),
     branchId: Yup.string(),
     /* color: Yup.string(), */
     role: Yup.string(),
+    mon_ini: Yup.string(),
+    mon_end: Yup.string(),
+    tue_ini: Yup.string(),
+    tue_end: Yup.string(),
+    wed_ini: Yup.string(),
+    wed_end: Yup.string(),
+    thu_ini: Yup.string(),
+    thu_end: Yup.string(),
+    fri_ini: Yup.string(),
+    fri_end: Yup.string(),
+    sat_ini: Yup.string(),
+    sat_end: Yup.string(),
+    sun_ini: Yup.string(),
+    sun_end: Yup.string(),
   });
 
   const defaultValues = useMemo(
@@ -56,13 +71,27 @@ export default function UserNewEditForm() {
       lastName: '',
       email: '',
       password: '',
-      startTime: '',
-      endTime: '',
+      /*  startTime: '',
+      endTime: '', */
       payment: '',
       branchId: '',
       role: '',
       /* color: '', */
       /* bio: '', */
+      mon_ini: '9',
+      mon_end: '15',
+      tue_ini: '9',
+      tue_end: '15',
+      wed_ini: '9',
+      wed_end: '15',
+      thu_ini: '9',
+      thu_end: '15',
+      fri_ini: '9',
+      fri_end: '15',
+      sat_ini: '9',
+      sat_end: '15',
+      sun_ini: '9',
+      sun_end: '15',
     }),
     []
   );
@@ -82,12 +111,11 @@ export default function UserNewEditForm() {
   const values = watch();
 
   const onSubmit = handleSubmit(async (data) => {
-    console.log(values);
     try {
       const saveResults = await createUser(values);
       if (saveResults.data?.success) {
         reset();
-        enqueueSnackbar('Create success!');
+        enqueueSnackbar('¡Crea éxito!');
       } else {
         /* setErrorMsg(saveResults?.data.errorMsg); */
       }
@@ -162,9 +190,44 @@ export default function UserNewEditForm() {
                 ))}
               </RHFSelect>
             )}
-            <RHFTextField name="startTime" label="Hora de inicio" />
-            <RHFTextField name="endTime" label="Fin del tiempo" />
+            {/* <RHFTextField name="startTime" label="Hora de inicio" />
+            <RHFTextField name="endTime" label="Fin del tiempo" /> */}
             <RHFTextField name="payment" label="Tasa de pago" />
+            {/* <RHFTextField name="color" label="Color" /> */}
+          </Box>
+
+          <Box
+            rowGap={3}
+            columnGap={2}
+            display="grid"
+            gridTemplateColumns={{
+              xs: 'repeat(1, 1fr)',
+              sm: 'repeat(7, 1fr)',
+            }}
+          >
+            <Label>LUN</Label>
+            <Label>MAR</Label>
+            <Label>MIE</Label>
+            <Label>JUE</Label>
+            <Label>VIE</Label>
+            <Label>SAB</Label>
+            <Label>DOM</Label>
+
+            <RHFTextField name="mon_ini" label="INI" />
+            <RHFTextField name="tue_ini" label="INI" />
+            <RHFTextField name="wed_ini" label="INI" />
+            <RHFTextField name="thu_ini" label="INI" />
+            <RHFTextField name="fri_ini" label="INI" />
+            <RHFTextField name="sat_ini" label="TINI" />
+            <RHFTextField name="sun_ini" label="INI" />
+
+            <RHFTextField name="mon_end" label="END" />
+            <RHFTextField name="tue_end" label="END" />
+            <RHFTextField name="wed_end" label="END" />
+            <RHFTextField name="thu_end" label="END" />
+            <RHFTextField name="fri_end" label="END" />
+            <RHFTextField name="sat_end" label="END" />
+            <RHFTextField name="sun_end" label="END" />
             {/* <RHFTextField name="color" label="Color" /> */}
           </Box>
 
