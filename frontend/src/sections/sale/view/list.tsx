@@ -11,7 +11,6 @@ import {
 
 import { useTranslate } from 'src/locales';
 import { SaleDelete, useGetSaleListsByUser } from 'src/api/sale';
-import { useGetInventoryOfBranchByUser } from 'src/api/inventory';
 
 import Iconify from 'src/components/iconify';
 import { useSnackbar } from 'src/components/snackbar';
@@ -19,7 +18,7 @@ import EmptyContent from 'src/components/empty-content';
 import { useSettingsContext } from 'src/components/settings';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs/custom-breadcrumbs';
 
-import { ISale, IMSale } from 'src/types/sale';
+import { IMSale } from 'src/types/sale';
 
 import {
   RenderCellDate,
@@ -45,11 +44,7 @@ export default function SaleMngView() {
 
   const { sales, salesLoading } = useGetSaleListsByUser();
 
-  const { inventory } = useGetInventoryOfBranchByUser();
-
-  const [tableData, setTableData] = useState<ISale[]>([]);
-
-  const [currentInventory, setCurrentInventory] = useState(0);
+  const [tableData, setTableData] = useState<IMSale[]>([]);
 
   const [reset, setReset] = useState(false);
 
@@ -62,17 +57,10 @@ export default function SaleMngView() {
     }
   }, [sales]);
 
-  useEffect(() => {
-    if (inventory) {
-      setCurrentInventory(inventory);
-    }
-  }, [inventory]);
-
   const handleDeleteRow = async (row: IMSale) => {
     const updateData = { id: row.id };
     const result = await SaleDelete(updateData);
     if (result.data.success) {
-      setCurrentInventory(currentInventory + row.quantity);
       enqueueSnackbar(t('Deleted'));
       const updatedProducts = tableData.filter((product) => product.id !== result.data.result.id);
       setTableData([...updatedProducts]);
@@ -84,8 +72,8 @@ export default function SaleMngView() {
 
   const columns: GridColDef[] = [
     {
-      field: 'productId',
-      headerName: 'Producto',
+      field: 'id',
+      headerName: 'Id',
       flex: 1,
       minWidth: 180,
       hideable: false,
