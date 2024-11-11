@@ -35,6 +35,48 @@ export function RenderCellProduct({ params }: ParamsProps) {
   );
 }
 
+export function RenderCellPrice({ params }: ParamsProps) {
+  return (
+    <ListItemText
+      primary={params.row.productDetails.price}
+      primaryTypographyProps={{ typography: 'body2', noWrap: true }}
+      secondaryTypographyProps={{
+        mt: 0.5,
+        component: 'span',
+        typography: 'caption',
+      }}
+    />
+  );
+}
+
+export function RenderCellCode({ params }: ParamsProps) {
+  return (
+    <ListItemText
+      primary={params.row.productDetails.code}
+      primaryTypographyProps={{ typography: 'body2', noWrap: true }}
+      secondaryTypographyProps={{
+        mt: 0.5,
+        component: 'span',
+        typography: 'caption',
+      }}
+    />
+  );
+}
+
+export function RenderCellSize({ params }: ParamsProps) {
+  return (
+    <ListItemText
+      primary={params.row.productDetails.size}
+      primaryTypographyProps={{ typography: 'body2', noWrap: true }}
+      secondaryTypographyProps={{
+        mt: 0.5,
+        component: 'span',
+        typography: 'caption',
+      }}
+    />
+  );
+}
+
 export function RenderCellAmount({ params }: ParamsProps) {
   return (
     <ListItemText
